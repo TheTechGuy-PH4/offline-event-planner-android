@@ -36,8 +36,11 @@ jobs:
           profile: pixel_7
           ram-size: 2048M
           heap-size: 256M
+          disk-size: 2048M
+          emulator-boot-timeout: 300
           disable-animations: true
           script: |
+            trap 'adb logcat -d > app/build/reports/device-logcat.txt' EXIT
             ./gradlew --no-daemon connectedDebugAndroidTest
             bash scripts/pull-screenshots.sh
       - name: Retain APK, reports and actual emulator screenshots

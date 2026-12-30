@@ -12,3 +12,9 @@
 - Pinned the Android toolchain, generated a distribution-checksummed Gradle wrapper, and added JVM/database/emulator checks.
 - Proposed name: `offline-event-planner-android`. Repository visibility stays private.
 - Test results and actual emulator captures are recorded separately from historical coursework.
+
+## CI infrastructure correction
+
+- Run `52816314504` compiled both APKs, passed the JVM/database tests and lint, and verified the archive. Its emulator did not start: the runner had 6,485 MB free while the default virtual-device userdata allocation required 7,373 MB. No device tests or screenshots ran in that attempt.
+- Limited the disposable emulator userdata partition to 2,048 MB and its boot wait to 300 seconds. Added a device logcat capture for subsequent test diagnostics. Application behavior and test assertions are unchanged by this infrastructure correction.
+- An earlier CI attempt exposed the runner's newer-target advisory; the four documented version/target advisory detectors are excluded while functional lint checks remain fatal.
