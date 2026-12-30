@@ -302,6 +302,7 @@ public class PlannerUiTest {
   }
 
   private void screenshot(String name) throws Exception {
+    onView(withText(R.string.app_name)).check(matches(isCompletelyDisplayed()));
     InstrumentationRegistry.getInstrumentation().waitForIdleSync();
     // Gradle removes the APK before the next CI step. Shell-owned fixture captures survive
     // without adding storage permissions to the production app.

@@ -11,7 +11,7 @@
     <string name="username_hint">e.g. alex.river</string>
     <string name="password">Password</string>
     <string name="repeat_password">Confirm password</string>
-    <string name="password_hint">12–128 characters for a new account</string>
+    <string name="password_hint">12–128 characters</string>
     <string name="auth_note">Local accounts only. No cloud account, messages or background reminders.</string>
     <string name="working">Working…</string>
     <string name="sign_out">Sign out</string>

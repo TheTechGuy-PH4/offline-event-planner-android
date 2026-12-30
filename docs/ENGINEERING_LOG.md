@@ -42,3 +42,10 @@
 - Run 52856498212 passed all 23 JVM/database tests, all seven real Android workflows, and lint. The calendar visibility regression passed after the layout repair.
 - The overall workflow then failed because the capture exporter tried to use run-as after Gradle had uninstalled the tested APK. Header validation correctly rejected the resulting error text instead of accepting it as an image.
 - Updated instrumented captures to use Android shell screencap in a shell-owned, fixture-only Downloads directory, decode each PNG during the test, and pull it after Gradle cleanup. The production app gains no storage or other permission. CI removes only that fixture-capture directory before each device run.
+
+## Screenshot review and screen-focus polish
+
+- Run 52858623476 passed the full pipeline, all 30 checks and four valid PNG exports. Its artifact SHA-256 is de449ce07cad0cb844c11f290549f581603246c3df7c7d36b122682fdc00da7c.
+- Actual image review found stale keyboard/focus panning: the header could move partly off-screen when replacing a form with another screen. Gave the stable root container touch-mode focus and clear outgoing focus before replacing its children. Added a complete header-visibility assertion before every capture.
+- Shortened the password hint to fit a phone-width input while retaining the same 12–128 character validation. No account, event or data-storage rules changed.
+- The reviewed intermediate images are retained with the workflow artifact; final committed captures identify their own tested source and run.

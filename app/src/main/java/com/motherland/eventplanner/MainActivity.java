@@ -58,6 +58,7 @@ public final class MainActivity extends AppCompatActivity {
     EdgeToEdge.enable(this);
     model = new ViewModelProvider(this).get(PlannerViewModel.class);
     root = column(0);
+    root.setFocusableInTouchMode(true);
     root.setBackgroundColor(PAPER);
     setContentView(root);
     ViewCompat.setOnApplyWindowInsetsListener(
@@ -89,6 +90,8 @@ public final class MainActivity extends AppCompatActivity {
   }
 
   private void render() {
+    // Clear focus from the outgoing screen before removing its views, avoiding stale IME panning.
+    root.requestFocus();
     root.removeAllViews();
     if (model.user() == null && model.screen != PlannerViewModel.Screen.REGISTER)
       model.screen = PlannerViewModel.Screen.LOGIN;
