@@ -1,0 +1,10 @@
+<resources>
+    <item name="username" type="id" /><item name="password" type="id" /><item name="confirm_password" type="id" />
+    <item name="auth_primary" type="id" /><item name="auth_switch" type="id" /><item name="status_message" type="id" />
+    <item name="sign_out" type="id" /><item name="events_tab" type="id" /><item name="calendar_tab" type="id" />
+    <item name="add_event" type="id" /><item name="event_grid" type="id" /><item name="event_title" type="id" />
+    <item name="event_date" type="id" /><item name="event_notes" type="id" /><item name="save_event" type="id" />
+    <item name="delete_event" type="id" /><item name="cancel_editor" type="id" /><item name="month_label" type="id" />
+    <item name="previous_month" type="id" /><item name="next_month" type="id" /><item name="calendar_grid" type="id" />
+    <item name="selected_date" type="id" /><item name="event_count" type="id" />
+</resources>

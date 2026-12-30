@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Identify both the original undergraduate coursework and the later maintained edition when discussing this software."
+type: software
+title: "Offline Event Planner for Android"
+authors:
+  - family-names: Hogan
+    given-names: Phillip
+version: 1.0.0
+date-released: 2026-12-30
+repository-code: "https://github.com/TheTechGuy-PH4/CS360-Mobile-Architect-Programming"
+abstract: "A coursework-derived Java and SQLite Android event planner with local accounts, event cards, a connected calendar and executable validation."

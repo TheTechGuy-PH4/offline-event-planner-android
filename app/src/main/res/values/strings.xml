@@ -1,0 +1,66 @@
+<resources>
+    <string name="app_name">Offline Event Planner</string>
+    <string name="brand_caption">ON-DEVICE EVENT TRACKER</string>
+    <string name="auth_headline">Plan a little.\nMake room for the day.</string>
+    <string name="auth_intro">Keep your events together, on this device. Create a local account to get started.</string>
+    <string name="sign_in">Sign in</string>
+    <string name="register">Create local account</string>
+    <string name="switch_register">New here? Create an account</string>
+    <string name="switch_login">Already have an account? Sign in</string>
+    <string name="username">Username</string>
+    <string name="username_hint">e.g. alex.river</string>
+    <string name="password">Password</string>
+    <string name="repeat_password">Confirm password</string>
+    <string name="password_hint">12–128 characters for a new account</string>
+    <string name="auth_note">Local accounts only. No cloud account, messages or background reminders.</string>
+    <string name="working">Working…</string>
+    <string name="sign_out">Sign out</string>
+    <string name="account_name">Account: %1$s</string>
+    <string name="events_tab">Events</string>
+    <string name="calendar_tab">Calendar</string>
+    <string name="events_headline">Your days, clearly planned.</string>
+    <string name="events_intro">A little structure for what matters next.</string>
+    <string name="add_event">+ Add event</string>
+    <string name="empty_events">A clear page to start.</string>
+    <string name="empty_events_note">Add your first event with a title, date and optional notes.</string>
+    <string name="empty_day">Nothing planned for this day.</string>
+    <string name="empty_day_note">Choose another date or add an event for this one.</string>
+    <string name="new_event">New event</string>
+    <string name="edit_event">Edit event</string>
+    <string name="editor_intro">Give the day a name. Add the details you want to remember.</string>
+    <string name="event_title">Event title</string>
+    <string name="event_title_hint">What are you planning?</string>
+    <string name="event_date">Event date</string>
+    <string name="event_notes">Notes (optional)</string>
+    <string name="event_notes_hint">A place, a plan, or a few things to remember.</string>
+    <string name="save_event">Save event</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete_event">Delete event</string>
+    <string name="delete_heading">Delete this event?</string>
+    <string name="delete_message">This removes the event from your local account. It cannot be undone.</string>
+    <string name="delete_confirm">Delete</string>
+    <string name="discard_heading">Discard these changes?</string>
+    <string name="discard_message">Your unsaved changes will be lost.</string>
+    <string name="discard">Discard changes</string>
+    <string name="keep_editing">Keep editing</string>
+    <string name="edit_event_action">Edit %1$s</string>
+    <string name="no_notes">No notes added.</string>
+    <string name="calendar_intro">Choose a date to see its events. A dot marks days with plans.</string>
+    <string name="previous_month">Previous month</string>
+    <string name="next_month">Next month</string>
+    <string name="previous_symbol">‹</string>
+    <string name="next_symbol">›</string>
+    <string name="day_count">%1$d\n• %2$d</string>
+    <plurals name="calendar_day_accessibility">
+        <item quantity="one">%1$s, %2$d event</item>
+        <item quantity="other">%1$s, %2$d events</item>
+    </plurals>
+    <string name="loading">Loading your events…</string>
+    <plurals name="event_count">
+        <item quantity="one">%1$d saved event</item>
+        <item quantity="other">%1$d saved events</item>
+    </plurals>
+    <string-array name="weekdays">
+        <item>Mon</item><item>Tue</item><item>Wed</item><item>Thu</item><item>Fri</item><item>Sat</item><item>Sun</item>
+    </string-array>
+</resources>

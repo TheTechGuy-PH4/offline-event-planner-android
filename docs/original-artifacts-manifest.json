@@ -1,0 +1,19 @@
+{
+  "source_commit": "4109edac552781a513f8740670af7df7848daab0",
+  "files": [
+    {
+      "path": "ET_FINAL.zip",
+      "preserved_path": "archive/coursework/ET_FINAL.zip",
+      "bytes": 24538106,
+      "sha256": "7acac4c7bb4f53f7f5b8c02cb794268e6048b95b4a685a2238021db69bb0e7bb",
+      "git_blob": "7789a2a556328a5f3eaded5aecb1d67e43704805"
+    },
+    {
+      "path": "README.md",
+      "preserved_path": "archive/coursework/README.md",
+      "bytes": 812,
+      "sha256": "ebaebfa5afb50ca701be666440508aabfd864661e7f6b7d9735d72bee8412ee5",
+      "git_blob": "b38baa56f2fbf7e386b926744c82c8ec4cdb24da"
+    }
+  ]
+}

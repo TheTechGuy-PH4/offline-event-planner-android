@@ -1,0 +1,13 @@
+<resources>
+    <style name="Theme.EventPlanner" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">#17696B</item>
+        <item name="colorPrimaryVariant">#123F43</item>
+        <item name="colorSecondary">#BE8535</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">#F5F7F3</item>
+        <item name="android:navigationBarColor">#F5F7F3</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+</resources>

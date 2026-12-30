@@ -1,0 +1,14 @@
+# Engineering development record
+
+## 2026-12-30 — Audit and maintained edition
+
+- Original main: `4109edac552781a513f8740670af7df7848daab0`.
+- Preserved the original ZIP and README, with byte/hash verification of all 674 file members.
+- Opened the source from the ZIP for review; generated caches and machine-specific SDK paths remain archived.
+- Retained Java and SQLite while completing event deletion, event-bound editing and calendar integration.
+- Repaired authentication gates, plaintext password storage, shared-account data and false-success update handling.
+- Introduced a separate app identity/database rather than silently migrating the legacy ownerless records.
+- Added retained screen/editor state and background database/password execution.
+- Pinned the Android toolchain, generated a distribution-checksummed Gradle wrapper, and added JVM/database/emulator checks.
+- Proposed name: `offline-event-planner-android`. Repository visibility stays private.
+- Test results and actual emulator captures are recorded separately from historical coursework.
