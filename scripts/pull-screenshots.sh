@@ -2,7 +2,7 @@
 set -euo pipefail
 mkdir -p docs/screenshots
 for name in login events calendar editor; do
-  adb exec-out run-as com.motherland.eventplanner cat "files/screenshots/$name.png" > "docs/screenshots/$name.png"
+  adb pull "/sdcard/Download/event-planner-ci-screenshots/$name.png" "docs/screenshots/$name.png"
 done
 python3 - <<'PY'
 from pathlib import Path

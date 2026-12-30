@@ -36,3 +36,9 @@
 
 - After workspace recovery, repeated the local build against f64ecaa0: all 23 JVM tests, enabled lint checks, and both APK builds passed. A local Robolectric SDK download initially failed with the workspace proxy unset; restoring the workspace connection settings resolved it without changing application or test code.
 - Added a Java/SQLite reading guide with verified publisher details and current Android documentation. The reference book is optional and is not a build dependency.
+
+## Device test success and capture-export correction
+
+- Run 52856498212 passed all 23 JVM/database tests, all seven real Android workflows, and lint. The calendar visibility regression passed after the layout repair.
+- The overall workflow then failed because the capture exporter tried to use run-as after Gradle had uninstalled the tested APK. Header validation correctly rejected the resulting error text instead of accepting it as an image.
+- Updated instrumented captures to use Android shell screencap in a shell-owned, fixture-only Downloads directory, decode each PNG during the test, and pull it after Gradle cleanup. The production app gains no storage or other permission. CI removes only that fixture-capture directory before each device run.

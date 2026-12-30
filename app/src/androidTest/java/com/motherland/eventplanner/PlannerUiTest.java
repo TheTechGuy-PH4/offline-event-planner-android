@@ -7,8 +7,9 @@ import static androidx.test.espresso.matcher.ViewMatchers.*;
 import static org.hamcrest.Matchers.*;
 import static org.junit.Assert.*;
 
-import android.content.Context;
 import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.os.ParcelFileDescriptor;
 import android.view.View;
 import android.widget.DatePicker;
 import androidx.lifecycle.Observer;
@@ -21,8 +22,8 @@ import androidx.test.espresso.UiController;
 import androidx.test.espresso.ViewAction;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
-import java.io.File;
-import java.io.FileOutputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import org.hamcrest.Matcher;
@@ -302,15 +303,28 @@ public class PlannerUiTest {
 
   private void screenshot(String name) throws Exception {
     InstrumentationRegistry.getInstrumentation().waitForIdleSync();
-    Bitmap bitmap = InstrumentationRegistry.getInstrumentation().getUiAutomation().takeScreenshot();
-    assertNotNull(bitmap);
-    Context context = ApplicationProvider.getApplicationContext();
-    File directory = new File(context.getFilesDir(), "screenshots");
-    assertTrue(directory.exists() || directory.mkdirs());
-    try (FileOutputStream output = new FileOutputStream(new File(directory, name + ".png"))) {
-      assertTrue(bitmap.compress(Bitmap.CompressFormat.PNG, 100, output));
-    } finally {
-      bitmap.recycle();
+    // Gradle removes the APK before the next CI step. Shell-owned fixture captures survive
+    // without adding storage permissions to the production app.
+    String directory = "/sdcard/Download/event-planner-ci-screenshots";
+    shellOutput("mkdir -p " + directory);
+    shellOutput("screencap -p " + directory + "/" + name + ".png");
+    byte[] encoded = shellOutput("cat " + directory + "/" + name + ".png");
+    Bitmap bitmap = BitmapFactory.decodeByteArray(encoded, 0, encoded.length);
+    assertNotNull("The running screen must produce a valid PNG: " + name, bitmap);
+    bitmap.recycle();
+  }
+
+  private byte[] shellOutput(String command) throws Exception {
+    try (InputStream input =
+            new ParcelFileDescriptor.AutoCloseInputStream(
+                InstrumentationRegistry.getInstrumentation()
+                    .getUiAutomation()
+                    .executeShellCommand(command));
+        ByteArrayOutputStream output = new ByteArrayOutputStream()) {
+      byte[] block = new byte[8192];
+      int count;
+      while ((count = input.read(block)) != -1) output.write(block, 0, count);
+      return output.toByteArray();
     }
   }
 
