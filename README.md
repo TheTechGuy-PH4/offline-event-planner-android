@@ -4,6 +4,16 @@ A native **Java and SQLite Android app** for keeping personal events on one devi
 
 This maintains Phillip Hogan's undergraduate **CS360 — Mobile Architecture and Programming** project at Southern New Hampshire University. The original repository contained a ZIP and a short course reflection. The maintained edition exposes browsable source, completes event deletion and calendar integration, and repairs account and data-handling issues.
 
+## App preview
+
+Actual Android emulator captures with fictional local account and event data:
+
+| Event grid | Connected calendar |
+|---|---|
+| <img src="docs/screenshots/events.png" alt="Saved fictional events shown as dated cards" width="320"> | <img src="docs/screenshots/calendar.png" alt="May 2031 calendar with saved-event counts and a selected day" width="320"> |
+
+[Sign-in screen](docs/screenshots/login.png) · [Event editor](docs/screenshots/editor.png) · [Capture provenance](docs/screenshots/provenance.json)
+
 ## What the app does
 
 - Creates and signs in to local, device-only accounts.
@@ -65,7 +75,7 @@ python3 scripts/audit_originals.py
 ./gradlew --no-daemon connectedDebugAndroidTest
 ```
 
-The last command requires an Android device or emulator. Tests cover validation, password storage, account separation, targeted event changes, persistence, calendar alignment, UI workflows and draft recreation. CI runs the instrumented workflows on an Android API 35 emulator and captures actual app screens. Exact outcomes and screenshot provenance are recorded in [validation](docs/VALIDATION.md).
+Use a disposable Android emulator for instrumented checks: the tests reset this maintained app's local database and create fictional fixture records and capture files. The last command requires that emulator to be running. Tests cover validation, password storage, account separation, targeted event changes, persistence, calendar alignment, UI workflows and draft recreation. CI runs the instrumented workflows on an Android API 35 emulator and captures actual app screens. Exact outcomes and screenshot provenance are recorded in [validation](docs/VALIDATION.md).
 
 ## What is preserved
 
@@ -83,6 +93,6 @@ The maintained app uses the separate application ID **`com.motherland.eventplann
 | `PlannerDatabase` | Parameterized SQLite queries, foreign keys and ID/owner-scoped mutations |
 | Domain helpers | Date/title validation, Monday-first calendar cells and platform password hashing |
 
-[Audit findings](docs/AUDIT_FINDINGS.md) · [Class-to-maintained changes](docs/CLASS_TO_MAINTAINED_CHANGES.md) · [Data and privacy](docs/DATA_AND_PRIVACY.md) · [Engineering log](docs/ENGINEERING_LOG.md) · [Attribution](NOTICE.md)
+[Learning guide and book](docs/LEARNING_GUIDE.md) · [Audit findings](docs/AUDIT_FINDINGS.md) · [Class-to-maintained changes](docs/CLASS_TO_MAINTAINED_CHANGES.md) · [Data and privacy](docs/DATA_AND_PRIVACY.md) · [Engineering log](docs/ENGINEERING_LOG.md) · [Attribution](NOTICE.md)
 
 This is a maintained educational portfolio app. Local profile separation is not Android OS user isolation or encrypted database storage. The app relies on Android's application sandbox, opts out of backup/transfer in its configuration, and makes no production-security or Play Store publication claim.

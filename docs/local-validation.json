@@ -22,5 +22,18 @@
     "Physical-device and all-SDK coverage not claimed.",
     "Version-update lint advisories are handled separately under the documented pinned-toolchain policy.",
     "Local Gradle 8.13 build reported upstream Gradle deprecation notices; a Gradle 9 upgrade has not been asserted."
-  ]
+  ],
+  "apk_permissions_check": {
+    "method": "Android Build Tools 35.0.0 aapt dump permissions and xmltree on the locally built debug APK",
+    "application_id": "com.motherland.eventplanner",
+    "uses_permissions": [
+      "com.motherland.eventplanner.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+    ],
+    "permission_protection_level": "signature",
+    "internet_sms_calendar_or_dangerous_permissions": false
+  },
+  "tested_source_commit": "a346714d67b045e1389d05087cf206332de11f98",
+  "calendar_layout_recheck": "All 23 JVM tests, enabled lint checks, debug APK and instrumentation APK completed successfully after the row-baseline correction.",
+  "capture_harness_recheck": "Updated instrumentation screenshot helper compiled successfully; device-export validation is recorded separately.",
+  "final_ui_recheck": "All 23 JVM tests, enabled lint checks and both APK builds passed after stable root focus and complete header assertions were added."
 }

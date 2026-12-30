@@ -1,0 +1,203 @@
+{
+  "date": "2026-12-30",
+  "tested_source_commit": "a346714d67b045e1389d05087cf206332de11f98",
+  "workflow_run_id": 52860404293,
+  "workflow_url": "https://github.com/TheTechGuy-PH4/CS360-Mobile-Architect-Programming/actions/runs/52860404293",
+  "workflow_conclusion": "success",
+  "artifact_id": 18285488536,
+  "artifact_sha256": "642218c232b16cc99ea821ba7f80d4e129ea75ad2b9c2317d8c7759993493951",
+  "reports": {
+    "jvm": {
+      "tests": 23,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reports": [
+        "app/build/test-results/testDebugUnitTest/TEST-com.motherland.eventplanner.PasswordHasherTest.xml",
+        "app/build/test-results/testDebugUnitTest/TEST-com.motherland.eventplanner.PlannerDatabaseTest.xml",
+        "app/build/test-results/testDebugUnitTest/TEST-com.motherland.eventplanner.DomainTest.xml"
+      ],
+      "cases": [
+        {
+          "class": "com.motherland.eventplanner.PasswordHasherTest",
+          "name": "absentOrMalformedStoredValuesDoNotAuthenticate",
+          "seconds": "0.004"
+        },
+        {
+          "class": "com.motherland.eventplanner.PasswordHasherTest",
+          "name": "independentSaltsAndRoundTrip",
+          "seconds": "0.799"
+        },
+        {
+          "class": "com.motherland.eventplanner.PlannerDatabaseTest",
+          "name": "dateOrderingAndLiteralTextSurviveStorage",
+          "seconds": "4.91"
+        },
+        {
+          "class": "com.motherland.eventplanner.PlannerDatabaseTest",
+          "name": "invalidRegistrationDoesNotInsertAnAccount",
+          "seconds": "0.034"
+        },
+        {
+          "class": "com.motherland.eventplanner.PlannerDatabaseTest",
+          "name": "duplicateEventNamesStillHaveIndependentIdsAndTargetedUpdates",
+          "seconds": "0.623"
+        },
+        {
+          "class": "com.motherland.eventplanner.PlannerDatabaseTest",
+          "name": "foreignKeysPreventEventsWithoutAnAccount",
+          "seconds": "0.034"
+        },
+        {
+          "class": "com.motherland.eventplanner.PlannerDatabaseTest",
+          "name": "everyReadAndMutationIsScopedToItsOwner",
+          "seconds": "1.183"
+        },
+        {
+          "class": "com.motherland.eventplanner.PlannerDatabaseTest",
+          "name": "registerAuthenticateAndCanonicalDuplicateHandling",
+          "seconds": "2.188"
+        },
+        {
+          "class": "com.motherland.eventplanner.PlannerDatabaseTest",
+          "name": "anUnsupportedUpgradeDoesNotDropData",
+          "seconds": "0.621"
+        },
+        {
+          "class": "com.motherland.eventplanner.PlannerDatabaseTest",
+          "name": "missingEventsDoNotReportSuccessfulUpdatesOrDeletes",
+          "seconds": "0.572"
+        },
+        {
+          "class": "com.motherland.eventplanner.PlannerDatabaseTest",
+          "name": "databaseDoesNotStoreThePlaintextPassword",
+          "seconds": "0.558"
+        },
+        {
+          "class": "com.motherland.eventplanner.PlannerDatabaseTest",
+          "name": "storedRecordsSurviveClosingAndReopeningTheFile",
+          "seconds": "1.341"
+        },
+        {
+          "class": "com.motherland.eventplanner.DomainTest",
+          "name": "newPasswordsHaveExplicitBounds",
+          "seconds": "0.003"
+        },
+        {
+          "class": "com.motherland.eventplanner.DomainTest",
+          "name": "usernameAcceptsItsDocumentedLengthBoundaries",
+          "seconds": "0.0"
+        },
+        {
+          "class": "com.motherland.eventplanner.DomainTest",
+          "name": "datesRemainDateOnlyAndMayRepresentPastEvents",
+          "seconds": "0.002"
+        },
+        {
+          "class": "com.motherland.eventplanner.DomainTest",
+          "name": "sundayStartOccupiesTheLastWeekdayColumn",
+          "seconds": "0.002"
+        },
+        {
+          "class": "com.motherland.eventplanner.DomainTest",
+          "name": "eventNotesAreOptionalButBounded",
+          "seconds": "0.004"
+        },
+        {
+          "class": "com.motherland.eventplanner.DomainTest",
+          "name": "eventTitleIsRequiredTrimmedAndBounded",
+          "seconds": "0.001"
+        },
+        {
+          "class": "com.motherland.eventplanner.DomainTest",
+          "name": "everySupportedMonthHasExactlyOneCellPerDayAndSixCompleteWeeks",
+          "seconds": "0.053"
+        },
+        {
+          "class": "com.motherland.eventplanner.DomainTest",
+          "name": "calendarCellsCannotBeMutatedByCallers",
+          "seconds": "0.001"
+        },
+        {
+          "class": "com.motherland.eventplanner.DomainTest",
+          "name": "leapDayExistsOnlyInALeapYear",
+          "seconds": "0.001"
+        },
+        {
+          "class": "com.motherland.eventplanner.DomainTest",
+          "name": "mondayStartHasNoLeadingBlank",
+          "seconds": "0.0"
+        },
+        {
+          "class": "com.motherland.eventplanner.DomainTest",
+          "name": "usernameIsCanonicalButDoesNotAcceptBlankOrPunctuationInjection",
+          "seconds": "0.001"
+        }
+      ]
+    },
+    "device": {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reports": [
+        "app/build/outputs/androidTest-results/connected/debug/TEST-emulator-5554 - 15-_app-.xml"
+      ],
+      "cases": [
+        {
+          "class": "com.motherland.eventplanner.PlannerUiTest",
+          "name": "passwordsAreNotRestoredWhenTheActivityIsRecreated",
+          "seconds": "15.78"
+        },
+        {
+          "class": "com.motherland.eventplanner.PlannerUiTest",
+          "name": "blankEventsAreRejectedAndDeletionCanBeCancelled",
+          "seconds": "30.306"
+        },
+        {
+          "class": "com.motherland.eventplanner.PlannerUiTest",
+          "name": "realScreensShowExplicitFixtureDataAndCalendarSelection",
+          "seconds": "38.201"
+        },
+        {
+          "class": "com.motherland.eventplanner.PlannerUiTest",
+          "name": "editorDraftSurvivesRecreationAndCancelRequestsConfirmation",
+          "seconds": "23.997"
+        },
+        {
+          "class": "com.motherland.eventplanner.PlannerUiTest",
+          "name": "persistedRecordsAndAccountSeparationWorkThroughTheUi",
+          "seconds": "28.754"
+        },
+        {
+          "class": "com.motherland.eventplanner.PlannerUiTest",
+          "name": "authenticationCannotBeBypassedAndSignOutHidesEvents",
+          "seconds": "18.091"
+        },
+        {
+          "class": "com.motherland.eventplanner.PlannerUiTest",
+          "name": "registrationAndActualCreateEditDeleteFlow",
+          "seconds": "17.661"
+        }
+      ]
+    }
+  },
+  "emulator": {
+    "profile": "pixel_7",
+    "api_level": 35,
+    "target": "google_apis",
+    "architecture": "x86_64"
+  },
+  "lint": "Enabled checks passed under docs/BUILD_TOOLCHAIN.md policy.",
+  "debug_apk_sha256": "4adcf70770d7c17b83025540728f634ad5fde4b7244261871842e6d25d523f33",
+  "originals_verified": {
+    "repository_files": 2,
+    "zip_file_members": 674
+  },
+  "visual_review": "All four captures reviewed at native resolution: readable event cards, aligned count-bearing calendar cells and a usable editor. The calendar image records the scrolled selected-event viewport; the app header is above its captured viewport.",
+  "limits": [
+    "One API 35 emulator profile tested; API 28 and API 36 are configuration bounds, not additional tested devices.",
+    "SQLite records are not encrypted; local profiles do not provide OS user isolation.",
+    "No automatic migration from the original course app database."
+  ]
+}

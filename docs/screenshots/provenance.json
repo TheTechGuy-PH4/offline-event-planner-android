@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-30",
+  "source_commit": "a346714d67b045e1389d05087cf206332de11f98",
+  "workflow_run_id": 52860404293,
+  "workflow_url": "https://github.com/TheTechGuy-PH4/CS360-Mobile-Architect-Programming/actions/runs/52860404293",
+  "artifact_id": 18285488536,
+  "artifact_sha256": "642218c232b16cc99ea821ba7f80d4e129ea75ad2b9c2317d8c7759993493951",
+  "capture_method": "Android screencap through instrumentation UiAutomation; PNG decoded during the test and pulled after APK cleanup.",
+  "emulator": {
+    "profile": "pixel_7",
+    "api_level": 35,
+    "target": "google_apis",
+    "architecture": "x86_64"
+  },
+  "fixture_data": "Fictional alex.river account and four explicitly seeded event records; editor example is unsaved.",
+  "image_edits": false,
+  "images": [
+    {
+      "file": "login.png",
+      "width": 1080,
+      "height": 2400,
+      "bytes": 132898,
+      "sha256": "79f0f71a844aeaa8734fcd68b07f9310949907fe97bc32d2110b992891f86a99",
+      "image_edits": false
+    },
+    {
+      "file": "events.png",
+      "width": 1080,
+      "height": 2400,
+      "bytes": 167940,
+      "sha256": "551cdf2f99250e983ab9bdf7e2dc46845734527b67ccd4c0885ae6208e5b3046",
+      "image_edits": false
+    },
+    {
+      "file": "calendar.png",
+      "width": 1080,
+      "height": 2400,
+      "bytes": 153101,
+      "sha256": "5169560050386af6e945e3a8ed85c6fc5623e2ee29aa0d06c164f570e474bc75",
+      "image_edits": false
+    },
+    {
+      "file": "editor.png",
+      "width": 1080,
+      "height": 2400,
+      "bytes": 109932,
+      "sha256": "26692130f01a3396361827dea7dd579758fbe80ca85d7bce998eaae722d5f043",
+      "image_edits": false
+    }
+  ]
+}

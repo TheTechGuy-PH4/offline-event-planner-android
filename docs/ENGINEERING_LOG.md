@@ -49,3 +49,12 @@
 - Actual image review found stale keyboard/focus panning: the header could move partly off-screen when replacing a form with another screen. Gave the stable root container touch-mode focus and clear outgoing focus before replacing its children. Added a complete header-visibility assertion before every capture.
 - Shortened the password hint to fit a phone-width input while retaining the same 12–128 character validation. No account, event or data-storage rules changed.
 - The reviewed intermediate images are retained with the workflow artifact; final committed captures identify their own tested source and run.
+
+## Verified maintained edition
+
+- Tested source: a346714d67b045e1389d05087cf206332de11f98; workflow 52860404293 completed successfully.
+- Verified the retained XML: 23 JVM/database tests and seven instrumented workflows passed with no failures, errors or skips.
+- Reviewed all four native emulator captures and recorded their unmodified hashes, dimensions and source provenance.
+- Preserved original archive/README blobs and all 674 inventoried ZIP members.
+- Published the learning guide, build instructions, source audit, change record, captures and machine-readable validation evidence.
+- Repository visibility remains private. Proposed name: offline-event-planner-android.
