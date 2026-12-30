@@ -1,0 +1,60 @@
+name: Inspect saved Android evidence
+on:
+  push:
+    branches: [chore/device-evidence-review]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Download the identified device-run artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download 52822737750 --repo "${{ github.repository }}" --name android-validation-evidence --dir evidence
+      - name: Inspect test reports and lossless captured images
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import base64, hashlib, json, struct
+          import xml.etree.ElementTree as ET
+          root = Path("evidence")
+          summary = {"run_id":52822737750, "tested_commit":"738c7f1f511c61211d51ef565344a4b70f31b7ae", "reports":{}, "images":[]}
+          for group, pattern in [
+              ("jvm", "app/build/test-results/testDebugUnitTest/TEST-*.xml"),
+              ("device", "app/build/outputs/androidTest-results/connected/**/*.xml"),
+          ]:
+              total = dict(tests=0, failures=0, errors=0, skipped=0)
+              cases = []
+              files = []
+              for p in sorted(root.glob(pattern)):
+                  tree = ET.parse(p).getroot()
+                  suites = [tree] if tree.tag == "testsuite" else list(tree.findall("testsuite"))
+                  if not suites: continue
+                  files.append(str(p.relative_to(root)))
+                  for failure in tree.findall(".//failure"):
+                      print("DEVICE_FAILURE:"+failure.text)
+                  for suite in suites:
+                      for key in total:
+                          total[key] += int(suite.attrib.get(key,0))
+                      for case in suite.findall("testcase"):
+                          cases.append({"name":case.get("name"), "class":case.get("classname"), "seconds":case.get("time"), "passed":not any(case.find(k) is not None for k in ("failure","error","skipped"))})
+              summary["reports"][group] = dict(total, files=files, cases=cases)
+          lint = root/"app/build/reports/lint-results-debug.txt"
+          summary["lint"] = lint.read_text().strip() if lint.exists() else "See retained lint report and successful lint task."
+          apk = root/"app/build/outputs/apk/debug/app-debug.apk"
+          summary["debug_apk_sha256"] = hashlib.sha256(apk.read_bytes()).hexdigest()
+          for name in ("login","events","calendar","editor"):
+              p=root/"docs/screenshots"/(name+".png")
+              if not p.exists(): continue
+              data=p.read_bytes()
+              assert data[:8]==b"\x89PNG\r\n\x1a\n"
+              width,height=struct.unpack(">II",data[16:24])
+              summary["images"].append({"file":p.name,"width":width,"height":height,"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest(),"git_blob_sha":hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest(),"image_edits":False})
+              encoded=base64.b64encode(data).decode()
+              for index,start in enumerate(range(0,len(encoded),3000)):
+                  print("PNG_CHUNK:"+p.name+":"+str(index)+":"+encoded[start:start+3000])
+          print("EVIDENCE_SUMMARY:"+json.dumps(summary,separators=(",",":")))
+          PY
