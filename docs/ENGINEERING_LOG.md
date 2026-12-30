@@ -18,3 +18,5 @@
 - Run `52816314504` compiled both APKs, passed the JVM/database tests and lint, and verified the archive. Its emulator did not start: the runner had 6,485 MB free while the default virtual-device userdata allocation required 7,373 MB. No device tests or screenshots ran in that attempt.
 - Limited the disposable emulator userdata partition to 2,048 MB and its boot wait to 300 seconds. Added a device logcat capture for subsequent test diagnostics. Application behavior and test assertions are unchanged by this infrastructure correction.
 - An earlier CI attempt exposed the runner's newer-target advisory; the four documented version/target advisory detectors are excluded while functional lint checks remain fatal.
+
+- Run 52819131336 confirmed that the current API 35 base image still required its 6 GiB userdata partition despite a smaller configured allocation. It again stopped before device tests. The workflow now explicitly allocates 6 GiB, removes unused NDK/CMake/.NET toolchains from the disposable Java-only CI runner, and requires at least 10 GiB free before emulator launch. No user workstation cleanup is performed.
