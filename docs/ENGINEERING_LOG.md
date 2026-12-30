@@ -33,3 +33,6 @@
 - Run 52822737750 again passed all JVM/database checks and six device workflows; the count-bearing day cell remained clipped even after scrolling.
 - Inspection identified a real layout issue: baseline alignment in a horizontal calendar row displaced two-line event-count cells below the row bounds. Disabled baseline alignment for calendar rows so fixed-height date cells remain fully inside their rows.
 - Retained the real scroll/click interaction and strengthened it with an explicit complete-visibility assertion. This supersedes the earlier assumption that the failure was only a test-navigation issue.
+
+- After workspace recovery, repeated the local build against f64ecaa0: all 23 JVM tests, enabled lint checks, and both APK builds passed. A local Robolectric SDK download initially failed with the workspace proxy unset; restoring the workspace connection settings resolved it without changing application or test code.
+- Added a Java/SQLite reading guide with verified publisher details and current Android documentation. The reference book is optional and is not a build dependency.
