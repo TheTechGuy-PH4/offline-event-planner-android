@@ -231,7 +231,10 @@ public class PlannerUiTest {
           model.navigate(PlannerViewModel.Screen.CALENDAR);
         });
     onView(withId(R.id.month_label)).check(matches(withText("May 2031")));
-    onView(withTagValue(is("2031-05-16"))).perform(scrollTo(), click());
+    onView(withTagValue(is("2031-05-16")))
+        .perform(scrollTo())
+        .check(matches(isCompletelyDisplayed()))
+        .perform(click());
     onView(withId(R.id.selected_date)).check(matches(withText("May 16, 2031")));
     onView(withText("Trail morning")).perform(scrollTo()).check(matches(isDisplayed()));
     onView(withText("Design review")).check(doesNotExist());

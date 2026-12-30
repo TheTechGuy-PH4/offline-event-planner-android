@@ -301,6 +301,8 @@ public final class MainActivity extends AppCompatActivity {
     List<LocalDate> dates = CalendarMonth.cells(model.month);
     for (int row = 0; row < 6; row++) {
       LinearLayout line = row();
+      // Dates with event counts span two lines; baseline alignment would clip their cells.
+      line.setBaselineAligned(false);
       monthGrid.addView(line);
       for (int col = 0; col < 7; col++) {
         LocalDate date = dates.get(row * 7 + col);

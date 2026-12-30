@@ -27,3 +27,9 @@
 - The calendar capture case attempted to click a partly clipped day cell. Added an explicit scroll to the date before its actual Espresso click. Selected-date and selected-event assertions remain in place; no assertions were removed.
 - The emulator action executes script lines in separate shells. Moved the storage check and the test/logcat sequence into explicit Bash scripts so shell state, traps and failure handling apply to each complete sequence.
 - Inspected the locally compiled debug APK permission table: it requests only AndroidX's app-local signature-protected receiver permission, with no Internet, SMS, Calendar or dangerous runtime permission.
+
+## Calendar layout correction
+
+- Run 52822737750 again passed all JVM/database checks and six device workflows; the count-bearing day cell remained clipped even after scrolling.
+- Inspection identified a real layout issue: baseline alignment in a horizontal calendar row displaced two-line event-count cells below the row bounds. Disabled baseline alignment for calendar rows so fixed-height date cells remain fully inside their rows.
+- Retained the real scroll/click interaction and strengthened it with an explicit complete-visibility assertion. This supersedes the earlier assumption that the failure was only a test-navigation issue.
