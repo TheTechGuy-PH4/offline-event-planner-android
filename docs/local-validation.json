@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-30",
+  "toolchain": {
+    "jdk": "21.0.13.1",
+    "gradle": "8.13",
+    "android_gradle_plugin": "8.13.2",
+    "compile_sdk": 36,
+    "target_sdk": 36,
+    "declared_min_sdk": 28,
+    "build_tools": "35.0.0"
+  },
+  "local_checks": {
+    "jvm_tests": 23,
+    "failures": 0,
+    "errors": 0,
+    "lint_enabled_checks": "No issues found",
+    "debug_apk": "built",
+    "instrumentation_test_apk": "built",
+    "original_zip_members_verified": 674
+  },
+  "limits": [
+    "Physical-device and all-SDK coverage not claimed.",
+    "Version-update lint advisories are handled separately under the documented pinned-toolchain policy.",
+    "Local Gradle 8.13 build reported upstream Gradle deprecation notices; a Gradle 9 upgrade has not been asserted."
+  ]
+}

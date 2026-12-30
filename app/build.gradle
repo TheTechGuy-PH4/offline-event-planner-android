@@ -24,7 +24,7 @@ android {
         warningsAsErrors true
         // Versions are deliberately pinned as a compatible, tested toolchain.
         // Update notices are reviewed separately; correctness checks remain fatal.
-        disable 'AndroidGradlePluginVersion', 'GradleDependency', 'NewerVersionAvailable'
+        disable 'AndroidGradlePluginVersion', 'GradleDependency', 'NewerVersionAvailable', 'OldTargetApi'
     }
 }
 dependencies {

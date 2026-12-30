@@ -233,6 +233,27 @@ public class PlannerUiTest {
     onView(withId(R.id.month_label)).check(matches(withText("May 2031")));
     onView(withTagValue(is("2031-05-16"))).perform(click());
     onView(withId(R.id.selected_date)).check(matches(withText("May 16, 2031")));
+    onView(withText("Trail morning")).perform(scrollTo()).check(matches(isDisplayed()));
+    onView(withText("Design review")).check(doesNotExist());
+    onView(isAssignableFrom(android.widget.ScrollView.class))
+        .perform(
+            new ViewAction() {
+              @Override
+              public Matcher<View> getConstraints() {
+                return isAssignableFrom(android.widget.ScrollView.class);
+              }
+
+              @Override
+              public String getDescription() {
+                return "Show the calendar before capturing it";
+              }
+
+              @Override
+              public void perform(UiController ui, View view) {
+                ((android.widget.ScrollView) view).scrollTo(0, 0);
+                ui.loopMainThreadUntilIdle();
+              }
+            });
     screenshot("calendar");
     onView(withId(R.id.add_event)).perform(scrollTo(), click());
     fill(R.id.event_title, "Weekend plans");
