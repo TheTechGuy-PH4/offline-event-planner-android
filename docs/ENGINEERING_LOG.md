@@ -20,3 +20,10 @@
 - An earlier CI attempt exposed the runner's newer-target advisory; the four documented version/target advisory detectors are excluded while functional lint checks remain fatal.
 
 - Run 52819131336 confirmed that the current API 35 base image still required its 6 GiB userdata partition despite a smaller configured allocation. It again stopped before device tests. The workflow now explicitly allocates 6 GiB, removes unused NDK/CMake/.NET toolchains from the disposable Java-only CI runner, and requires at least 10 GiB free before emulator launch. No user workstation cleanup is performed.
+
+## First actual device execution
+
+- Run 52821003614 booted the API 35 emulator after cleanup left approximately 20 GiB free. All 23 JVM/database tests and lint passed; six of seven device workflows passed.
+- The calendar capture case attempted to click a partly clipped day cell. Added an explicit scroll to the date before its actual Espresso click. Selected-date and selected-event assertions remain in place; no assertions were removed.
+- The emulator action executes script lines in separate shells. Moved the storage check and the test/logcat sequence into explicit Bash scripts so shell state, traps and failure handling apply to each complete sequence.
+- Inspected the locally compiled debug APK permission table: it requests only AndroidX's app-local signature-protected receiver permission, with no Internet, SMS, Calendar or dangerous runtime permission.
